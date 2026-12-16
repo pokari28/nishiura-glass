@@ -21,13 +21,13 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-navy text-white">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 text-ink backdrop-blur">
       <div className="page-wrap flex items-center gap-4 py-3">
         <Link to="/" className="flex min-h-11 items-center gap-3" onClick={() => setOpen(false)}>
           <span className="logo-mark" aria-hidden="true" />
           <span>
             <span className="block text-lg font-black leading-none tracking-wide">{shop.name}</span>
-            <span className="mt-1 block text-xs font-medium text-white/75">{shop.tagline}</span>
+            <span className="mt-1 block text-xs font-medium text-muted">{shop.tagline}</span>
           </span>
         </Link>
         <nav className="ml-auto hidden items-center gap-1 md:flex" aria-label="メイン">
@@ -37,7 +37,7 @@ export function SiteHeader() {
               to={link.to}
               className={
                 "rounded-full px-3 py-2 text-sm font-bold " +
-                (isCurrent(path, link.to) ? "bg-white text-navy" : "text-white/90 hover:bg-white/10")
+                (isCurrent(path, link.to) ? "bg-soft text-navy" : "text-ink hover:bg-soft")
               }
             >
               {link.label}
@@ -53,7 +53,7 @@ export function SiteHeader() {
         </a>
         <button
           type="button"
-          className="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-white/10 md:hidden"
+          className="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-soft text-ink md:hidden"
           aria-expanded={open}
           aria-controls="site-menu"
           onClick={() => setOpen((value) => !value)}
@@ -63,7 +63,7 @@ export function SiteHeader() {
         </button>
       </div>
       {open ? (
-        <nav id="site-menu" className="border-t border-white/10 px-4 py-3 md:hidden" aria-label="モバイル">
+        <nav id="site-menu" className="border-t border-line bg-surface px-4 py-3 md:hidden" aria-label="モバイル">
           {links.map((link) => (
             <Link
               key={link.to}
@@ -71,7 +71,7 @@ export function SiteHeader() {
               onClick={() => setOpen(false)}
               className={
                 "flex min-h-11 items-center rounded-xl px-3 text-base font-bold " +
-                (isCurrent(path, link.to) ? "bg-white text-navy" : "text-white")
+                (isCurrent(path, link.to) ? "bg-soft text-navy" : "text-ink")
               }
             >
               {link.label}
@@ -85,15 +85,15 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="bg-navy-deep text-white">
+    <footer className="border-t border-line bg-soft text-ink">
       <div className="page-wrap grid gap-8 py-12 md:grid-cols-3">
         <div>
           <p className="text-xl font-black">{shop.name}</p>
-          <p className="mt-2 text-sm text-white/75">
+          <p className="mt-2 text-sm text-muted">
             {shop.years}。大館市を中心に、ガラス・サッシ・網戸・玄関を直しています。
           </p>
         </div>
-        <div className="text-sm leading-7 text-white/85">
+        <div className="text-sm leading-7">
           <p>{shop.postal}</p>
           <p>{shop.address}</p>
           <p>
@@ -104,15 +104,15 @@ export function SiteFooter() {
         <div>
           <a
             href={shop.tel}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-red px-5 text-lg font-black"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-red px-5 text-lg font-black text-white"
           >
             <Phone className="size-5" aria-hidden="true" />
             {shop.phone}
           </a>
-          <p className="mt-3 text-sm text-white/70">お見積り無料。まずはお気軽にお電話ください。</p>
+          <p className="mt-3 text-sm text-muted">お見積り無料。まずはお気軽にお電話ください。</p>
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/60">
+      <div className="border-t border-line py-4 text-center text-xs text-muted">
         © {new Date().getFullYear()} {shop.name}
       </div>
     </footer>

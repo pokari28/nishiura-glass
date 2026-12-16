@@ -109,12 +109,12 @@ function ContactPage() {
             相談メモをまとめる
           </button>
         </form>
-        <aside className="rounded-3xl bg-navy p-6 text-white">
-          <p className="text-sm text-white/70">{shop.address}</p>
-          <a href={shop.tel} className="mt-3 block text-3xl font-black">
+        <aside className="rounded-3xl border border-line bg-soft p-6 text-ink">
+          <p className="text-sm text-muted">{shop.address}</p>
+          <a href={shop.tel} className="mt-3 block text-3xl font-black text-navy">
             {shop.phone}
           </a>
-          <p className="mt-2 text-sm text-white/75">
+          <p className="mt-2 text-sm text-muted">
             受付 {shop.hours}（{shop.closed}）
           </p>
           {ready ? (
@@ -135,7 +135,7 @@ function ContactPage() {
               </div>
             </div>
           ) : (
-            <p className="mt-6 text-sm leading-6 text-white/80">
+            <p className="mt-6 text-sm leading-6 text-muted">
               左の欄は下書きです。送信ボタンではなく、お電話の前のメモとして使ってください。
             </p>
           )}

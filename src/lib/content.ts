@@ -90,8 +90,8 @@ export const services: Service[] = [
     title: "サッシ交換",
     trouble: "サッシが古くなった",
     lead: "古くなった窓を新しいサッシに交換します。開閉の軽さと、断熱のしやすさが変わります。",
-    image: "/images/hero/02-window.jpg",
-    imageAlt: "雪の残る家に入ったアルミサッシのイメージ",
+    image: "/images/hero/05-spring.jpg",
+    imageAlt: "青空の下の新しいサッシ",
     summary: "ガラスだけでは追いつかない、枠ごと傷んだ窓向けの工事です。",
     when: ["枠が腐ったり、レールが削れたりしている", "何度調整しても閉まりきらない", "窓まわりのリフォームをまとめてしたい"],
     includes: ["住宅用サッシの交換", "開閉の確認", "まわりの納まりの点検"],
@@ -102,8 +102,8 @@ export const services: Service[] = [
     title: "玄関ドア・風除室",
     trouble: "玄関を整えたい",
     lead: "玄関ドアの交換と、雪や風から玄関を守る風除室の取付けを承ります。",
-    image: "/images/hero/03-vestibule.jpg",
-    imageAlt: "雪の日の風除室のイメージ",
+    image: "/images/hero/06-entrance.jpg",
+    imageAlt: "晴れた日の風除室",
     summary: "見た目だけでなく、隙間風や雪の吹き込みもまとめて相談できます。",
     when: ["玄関ドアの鍵や建て付けが悪い", "冬に玄関が冷える", "風除室を新しくしたい、直したい"],
     includes: ["玄関ドアの交換", "風除室の設置・補修", "ドアガラスや枠の点検"],
@@ -161,32 +161,32 @@ export const steps = [
 
 export const slides = [
   {
+    src: "/images/hero/05-spring.jpg",
+    alt: "青空と新緑が映る、明るい掃き出し窓",
+    kicker: "澄んだ窓",
+    title: "光の入る窓に、整えます。",
+    body: "ガラス1枚から、サッシまわりまで。大館のガラス屋です。",
+  },
+  {
+    src: "/images/hero/06-entrance.jpg",
+    alt: "晴れた日の明るい風除室",
+    kicker: "玄関まわり",
+    title: "風をやわらげて、明るいまま。",
+    body: "玄関ドアの交換と、風除室の取付けもご相談ください。",
+  },
+  {
     src: "/images/hero/01-glass.jpg",
     alt: "窓ガラスを調整している作業のイメージ",
-    kicker: "大館市のガラス屋",
-    title: "ガラス1枚から、サッシまわりまで。",
-    body: "割れた窓も、古くなったサッシも。創業40年以上、地域のガラス屋です。",
-  },
-  {
-    src: "/images/hero/02-window.jpg",
-    alt: "雪の残る家並みと新しいアルミサッシ",
-    kicker: "冬の窓",
-    title: "すきま風と結露は、窓から直せます。",
-    body: "ペアガラスやサッシ交換で、冷えの入り方を見直します。",
-  },
-  {
-    src: "/images/hero/03-vestibule.jpg",
-    alt: "住宅の玄関に付いた風除室",
-    kicker: "玄関まわり",
-    title: "雪と風から、玄関を守る。",
-    body: "玄関ドアの交換と、風除室の取付けもご相談ください。",
+    kicker: "地域のガラス屋",
+    title: "割れた一枚も、すぐに。",
+    body: "創業40年以上。自社の職人が、お見積り無料で伺います。",
   },
   {
     src: "/images/hero/04-screen.jpg",
     alt: "網戸を手にしている作業のイメージ",
     kicker: "網戸",
     title: "破れた網戸も、きれいに張り替え。",
-    body: "小さな修理も歓迎です。お見積りは無料です。",
+    body: "小さな修理も歓迎です。まずはお電話ください。",
   },
 ] as const;
 
@@ -199,9 +199,15 @@ export type GalleryItem = {
 
 export const gallery: GalleryItem[] = [
   {
-    src: "/images/hero/01-glass.jpg",
-    alt: "ガラス工事のイメージ",
-    caption: "ガラス交換の作業イメージ",
+    src: "/images/hero/05-spring.jpg",
+    alt: "青空と新緑が映る窓",
+    caption: "明るい掃き出し窓",
+    group: "写真",
+  },
+  {
+    src: "/images/hero/06-entrance.jpg",
+    alt: "晴れた日の風除室",
+    caption: "明るい風除室",
     group: "写真",
   },
   {

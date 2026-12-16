@@ -37,21 +37,21 @@ function ServiceDetail() {
 
   return (
     <main id="main">
-      <div className="bg-navy text-white">
+      <div className="bg-soft text-ink">
         <div className="page-wrap py-10">
-          <p className="text-sm text-white/70">
-            <Link to="/" className="underline-offset-2 hover:underline">
+          <p className="text-sm text-muted">
+            <Link to="/" className="text-navy underline-offset-2 hover:underline">
               ホーム
             </Link>
             <span> / </span>
-            <Link to="/services" className="underline-offset-2 hover:underline">
+            <Link to="/services" className="text-navy underline-offset-2 hover:underline">
               サービス
             </Link>
             <span> / {service.title}</span>
           </p>
-          <p className="mt-6 text-sm font-bold text-white/70">{service.trouble}</p>
-          <h1 className="mt-2 text-4xl font-black md:text-5xl">{service.title}</h1>
-          <p className="mt-4 max-w-2xl text-lg text-white/85">{service.lead}</p>
+          <p className="mt-6 text-sm font-bold text-navy">{service.trouble}</p>
+          <h1 className="mt-2 text-4xl font-black text-ink md:text-5xl">{service.title}</h1>
+          <p className="mt-4 max-w-2xl text-lg text-muted">{service.lead}</p>
         </div>
       </div>
       <div className="page-wrap grid gap-10 py-12 lg:grid-cols-[1.4fr_0.8fr]">
@@ -83,10 +83,10 @@ function ServiceDetail() {
             ))}
           </ol>
         </div>
-        <aside className="h-max rounded-3xl bg-navy p-6 text-white lg:sticky lg:top-24">
-          <p className="text-sm text-white/70">お見積り無料</p>
+        <aside className="h-max rounded-3xl border border-line bg-surface p-6 text-ink lg:sticky lg:top-24">
+          <p className="text-sm text-muted">お見積り無料</p>
           <p className="mt-2 text-2xl font-black">この症状で相談する</p>
-          <p className="mt-3 text-sm leading-6 text-white/80">
+          <p className="mt-3 text-sm leading-6 text-muted">
             「{service.title}の件」と伝えてください。受付は {shop.hours}、{shop.closed}です。
           </p>
           <a

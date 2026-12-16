@@ -51,14 +51,14 @@ function Home() {
         </div>
       </section>
 
-      <section className="bg-navy text-white">
+      <section className="bg-soft">
         <div className="page-wrap py-16">
           <h2 className="text-3xl font-black">西村ガラスがお受けしている理由</h2>
           <div className="mt-8 grid gap-4 md:grid-cols-5">
             {reasons.map((reason) => (
-              <article key={reason.title} className="rounded-3xl bg-white/10 p-5">
-                <h3 className="text-lg font-black">{reason.title}</h3>
-                <p className="mt-2 text-sm leading-6 text-white/80">{reason.body}</p>
+              <article key={reason.title} className="rounded-3xl bg-surface p-5">
+                <h3 className="text-lg font-black text-navy">{reason.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted">{reason.body}</p>
               </article>
             ))}
           </div>

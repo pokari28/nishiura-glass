@@ -42,34 +42,36 @@ export function HeroSlider() {
           <div className="hero-shade" />
         </div>
       ))}
-      <div className="page-wrap relative flex flex-col justify-end pb-24 pt-16 md:pb-28">
-        <p className="text-sm font-bold tracking-widest text-white/80">{slide.kicker}</p>
-        <h1 className="mt-3 max-w-xl text-4xl font-black leading-tight md:text-6xl">{slide.title}</h1>
-        <p className="mt-4 max-w-lg text-base text-white/90 md:text-lg">{slide.body}</p>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={shop.tel}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-red px-5 text-base font-black text-white"
-          >
-            <Phone className="size-5" aria-hidden="true" />
-            {shop.phone}
-          </a>
-          <Link
-            to="/services"
-            className="inline-flex min-h-12 items-center rounded-full bg-white px-5 text-base font-black text-navy"
-          >
-            サービスを見る
-          </Link>
+      <div className="page-wrap relative flex flex-col justify-end pb-20 pt-10 md:pb-24">
+        <div className="hero-card">
+          <p className="text-sm font-bold tracking-widest text-navy">{slide.kicker}</p>
+          <h1 className="mt-2 max-w-xl text-4xl font-black leading-tight text-ink md:text-5xl">{slide.title}</h1>
+          <p className="mt-3 max-w-lg text-base text-ink">{slide.body}</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <a
+              href={shop.tel}
+              className="inline-flex min-h-12 items-center gap-2 rounded-full bg-red px-5 text-base font-black text-white"
+            >
+              <Phone className="size-5" aria-hidden="true" />
+              {shop.phone}
+            </a>
+            <Link
+              to="/services"
+              className="inline-flex min-h-12 items-center rounded-full border border-line bg-surface px-5 text-base font-black text-navy"
+            >
+              サービスを見る
+            </Link>
+          </div>
+          <p className="mt-3 text-sm text-muted">
+            受付 {shop.hours}（{shop.closed}）・お見積り無料
+          </p>
         </div>
-        <p className="mt-4 text-sm text-white/80">
-          受付 {shop.hours}（{shop.closed}）・お見積り無料
-        </p>
       </div>
       <div className="absolute inset-x-0 bottom-5">
         <div className="page-wrap flex items-center gap-2">
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full bg-white/15 text-white"
+            className="hero-control inline-flex size-11 items-center justify-center rounded-full"
             onClick={() => step(-1)}
             aria-label="前の写真"
           >
@@ -84,7 +86,7 @@ export function HeroSlider() {
                 aria-selected={itemIndex === index}
                 aria-label={`${itemIndex + 1}枚目 ${item.kicker}`}
                 className={
-                  "h-3 rounded-full " + (itemIndex === index ? "w-8 bg-white" : "w-3 bg-white/45")
+                  "h-3 rounded-full " + (itemIndex === index ? "w-8 bg-navy" : "w-3 bg-navy/30")
                 }
                 onClick={() => setIndex(itemIndex)}
               />
@@ -92,7 +94,7 @@ export function HeroSlider() {
           </div>
           <button
             type="button"
-            className="inline-flex size-11 items-center justify-center rounded-full bg-white/15 text-white"
+            className="hero-control inline-flex size-11 items-center justify-center rounded-full"
             onClick={() => step(1)}
             aria-label="次の写真"
           >
@@ -100,7 +102,7 @@ export function HeroSlider() {
           </button>
           <button
             type="button"
-            className="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-white/15 text-white"
+            className="hero-control ml-auto inline-flex size-11 items-center justify-center rounded-full"
             onClick={() => setPaused((value) => !value)}
             aria-pressed={paused}
             aria-label={paused ? "スライドを再生" : "スライドを停止"}
