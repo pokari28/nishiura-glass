@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #f3f4f6;
+  --color-paper: #f7fbf9;
   --color-surface: #ffffff;
-  --color-ink: #1c2430;
-  --color-muted: #5c6570;
-  --color-navy: #163a86;
-  --color-navy-deep: #102a64;
-  --color-red: #d0121a;
-  --color-line: #d5dbe3;
-  --color-soft: #eef1f6;
+  --color-ink: #17332e;
+  --color-muted: #5c736c;
+  --color-navy: #0f766e;
+  --color-navy-deep: #115e59;
+  --color-red: #d23b3b;
+  --color-line: #d5ebe4;
+  --color-soft: #e7f6f1;
   --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Noto Sans JP", sans-serif;
   --radius-card: 1.25rem;
 }
