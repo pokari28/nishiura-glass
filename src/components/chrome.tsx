@@ -21,64 +21,74 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface/95 text-ink backdrop-blur">
-      <div className="page-wrap flex items-center gap-4 py-3">
-        <Link to="/" className="flex min-h-11 items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="logo-mark" aria-hidden="true" />
-          <span>
-            <span className="block text-lg font-black leading-none tracking-wide">{shop.name}</span>
-            <span className="mt-1 block text-xs font-medium text-muted">{shop.tagline}</span>
-          </span>
-        </Link>
-        <nav className="ml-auto hidden items-center gap-1 md:flex" aria-label="メイン">
-          {links.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              className={
-                "rounded-full px-3 py-2 text-sm font-bold " +
-                (isCurrent(path, link.to) ? "bg-soft text-navy" : "text-ink hover:bg-soft")
-              }
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-        <a
-          href={shop.tel}
-          className="ml-auto hidden min-h-11 items-center gap-2 rounded-full bg-red px-4 text-sm font-black text-white md:inline-flex"
-        >
-          <Phone className="size-4" aria-hidden="true" />
-          {shop.phone}
-        </a>
-        <button
-          type="button"
-          className="ml-auto inline-flex size-11 items-center justify-center rounded-full bg-soft text-ink md:hidden"
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          <span className="sr-only">メニュー</span>
-        </button>
+    <header className="sticky top-0 z-40 bg-surface text-ink">
+      <div className="shop-banner">
+        <div className="page-wrap flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:gap-6 md:py-4">
+          <Link to="/" className="shop-banner-brand" onClick={() => setOpen(false)}>
+            <span className="shop-banner-kicker">{shop.tagline}</span>
+            <span className="shop-banner-name">{shop.name}</span>
+            <span className="shop-banner-sub">{shop.years}　地域密着のガラス屋さん</span>
+          </Link>
+          <a href={shop.tel} className="shop-banner-call">
+            <span className="shop-banner-invite">お見積り無料！まずはお気軽にお電話ください</span>
+            <span className="shop-banner-phone">
+              <Phone aria-hidden="true" />
+              {shop.phone}
+            </span>
+            <span className="shop-banner-hours">
+              <span className="hours-badge">受付時間</span>
+              <span>
+                {shop.hours}（{shop.closed}）
+              </span>
+            </span>
+          </a>
+        </div>
       </div>
-      {open ? (
-        <nav id="site-menu" className="border-t border-line bg-surface px-4 py-3 md:hidden" aria-label="モバイル">
-          {links.map((link) => (
-            <Link
-              key={link.to}
-              to={link.to}
-              onClick={() => setOpen(false)}
-              className={
-                "flex min-h-11 items-center rounded-xl px-3 text-base font-bold " +
-                (isCurrent(path, link.to) ? "bg-soft text-navy" : "text-ink")
-              }
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-      ) : null}
+      <div className="border-b border-line bg-surface/95 backdrop-blur">
+        <div className="page-wrap flex items-center gap-4 py-2">
+          <nav className="hidden items-center gap-1 md:flex" aria-label="メイン">
+            {links.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                className={
+                  "rounded-full px-3 py-2 text-sm font-bold " +
+                  (isCurrent(path, link.to) ? "bg-soft text-navy" : "text-ink hover:bg-soft")
+                }
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+          <button
+            type="button"
+            className="inline-flex min-h-11 items-center gap-2 rounded-full bg-soft px-3 text-sm font-bold text-ink md:hidden"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            メニュー
+          </button>
+        </div>
+        {open ? (
+          <nav id="site-menu" className="border-t border-line bg-surface px-4 py-3 md:hidden" aria-label="モバイル">
+            {links.map((link) => (
+              <Link
+                key={link.to}
+                to={link.to}
+                onClick={() => setOpen(false)}
+                className={
+                  "flex min-h-11 items-center rounded-xl px-3 text-base font-bold " +
+                  (isCurrent(path, link.to) ? "bg-soft text-navy" : "text-ink")
+                }
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+        ) : null}
+      </div>
     </header>
   );
 }
