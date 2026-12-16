@@ -26,6 +26,7 @@ export type Service = {
   when: string[];
   includes: string[];
   note: string;
+  more?: { src: string; alt: string }[];
 };
 
 export const services: Service[] = [
@@ -66,20 +67,26 @@ export const services: Service[] = [
     title: "開閉調整・戸車交換",
     trouble: "窓や玄関が開けにくい",
     lead: "重くなった窓や玄関を、開閉調整と戸車交換でスムーズにします。",
-    image: "/images/archive/small-repair.jpg",
-    imageAlt: "玄関の鍵と小さな修理の案内",
+    image: "/images/work/roller.jpg",
+    imageAlt: "戸車を新しいものに替えている作業のイメージ",
     summary: "建て付けのずれは、ガラスを替える前に直せることもあります。",
     when: ["引き戸が途中で止まる", "閉めると隙間が残る", "戸車が割れたり音がしたりする"],
     includes: ["建て付けの調整", "戸車の交換", "レールの清掃と当たりの確認"],
     note: "鍵がかかりにくい、調子が悪いといった玄関まわりもこのページでご相談ください。",
+    more: [
+      {
+        src: "/images/work/adjust.jpg",
+        alt: "引き違い窓の下を調整している作業のイメージ",
+      },
+    ],
   },
   {
     slug: "pair",
     title: "ペアガラス交換",
     trouble: "寒い・結露・すきま風",
     lead: "曇りや結露が気になる窓は、ペアガラスへの交換ですっきりすることがあります。",
-    image: "/images/cards/pair.jpg",
-    imageAlt: "片側が結露した引き違い窓",
+    image: "/images/work/pair.jpg",
+    imageAlt: "青空が映る、明るいペアガラスの窓",
     summary: "冬の大館では、窓の冷えと結露の相談が多くなります。",
     when: ["朝になると窓がびっしょり濡れる", "サッシのすきま風が気になる", "今の単板ガラスを二重ガラスにしたい"],
     includes: ["ペアガラスへの入れ替え", "今のサッシに入るかの確認", "入らない場合のサッシ交換のご提案"],
@@ -114,8 +121,8 @@ export const services: Service[] = [
     title: "その他のガラス・建具",
     trouble: "どれに当たるか分からない",
     lead: "和紙ガラス、面格子、浴室ドア、飛散防止フィルムなど、窓まわりの細かなご相談もどうぞ。",
-    image: "/images/cards/poster.jpg",
-    imageAlt: "窓の点検をしている作業のイメージ",
+    image: "/images/work/lattice.jpg",
+    imageAlt: "面格子と型板ガラスの窓",
     summary: "小さな修理も歓迎です。迷ったら、症状をそのままお電話ください。",
     when: [
       "和紙ガラスがゆがんできた、ヒビが入った",
@@ -198,6 +205,30 @@ export type GalleryItem = {
 };
 
 export const gallery: GalleryItem[] = [
+  {
+    src: "/images/work/roller.jpg",
+    alt: "戸車を交換している手元",
+    caption: "戸車交換の作業イメージ",
+    group: "写真",
+  },
+  {
+    src: "/images/work/adjust.jpg",
+    alt: "引き違い窓の開閉を調整している作業",
+    caption: "開閉調整の作業イメージ",
+    group: "写真",
+  },
+  {
+    src: "/images/work/pair.jpg",
+    alt: "青空が映るペアガラス",
+    caption: "ペアガラスの窓",
+    group: "写真",
+  },
+  {
+    src: "/images/work/lattice.jpg",
+    alt: "面格子と型板ガラス",
+    caption: "面格子と型板ガラス",
+    group: "写真",
+  },
   {
     src: "/images/hero/05-spring.jpg",
     alt: "青空と新緑が映る窓",

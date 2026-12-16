@@ -37,14 +37,17 @@ function Home() {
               key={service.slug}
               to="/services/$slug"
               params={{ slug: service.slug }}
-              className="group flex min-h-28 flex-col rounded-3xl border border-line bg-surface p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-navy"
+              className="group overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition hover:-translate-y-0.5 hover:border-navy"
             >
+              <img src={service.image} alt="" className="h-40 w-full object-cover" />
+              <span className="flex min-h-28 flex-col p-5">
               <span className="text-sm font-black text-navy">0{index + 1}</span>
               <span className="mt-2 text-xl font-black">{service.trouble}</span>
               <span className="mt-2 text-sm text-muted">{service.title}</span>
               <span className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-navy">
                 詳しく見る
                 <ArrowRight className="size-4 transition group-hover:translate-x-0.5" />
+              </span>
               </span>
             </Link>
           ))}

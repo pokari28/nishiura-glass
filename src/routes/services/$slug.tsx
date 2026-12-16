@@ -56,7 +56,12 @@ function ServiceDetail() {
       </div>
       <div className="page-wrap grid gap-10 py-12 lg:grid-cols-[1.4fr_0.8fr]">
         <div>
-          <img src={service.image} alt={service.imageAlt} className="w-full rounded-3xl object-cover" />
+          <div className={service.more ? "grid gap-3 sm:grid-cols-2" : ""}>
+            <img src={service.image} alt={service.imageAlt} className="h-72 w-full rounded-3xl object-cover sm:h-80" />
+            {service.more?.map((photo) => (
+              <img key={photo.src} src={photo.src} alt={photo.alt} className="h-72 w-full rounded-3xl object-cover sm:h-80" />
+            ))}
+          </div>
           <p className="mt-8 text-lg">{service.summary}</p>
           <h2 className="mt-10 text-2xl font-black">こんなときに</h2>
           <ul className="mt-4 space-y-3">
