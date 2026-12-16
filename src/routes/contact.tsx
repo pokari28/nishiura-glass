@@ -50,14 +50,13 @@ function ContactPage() {
 
   return (
     <main id="main" className="page-wrap py-12">
-      <p className="text-sm font-bold tracking-widest text-navy">お問い合わせ</p>
-      <h1 className="mt-2 text-4xl font-black">電話が一番確実です</h1>
+      <h1 className="text-3xl font-bold">電話が確実です</h1>
       <p className="mt-4 max-w-2xl text-muted">
         公開のメール窓口はないため、この欄は送信されません。話したい内容を整理してから、{shop.phone}{" "}
         へお電話ください。受付は {shop.hours}、{shop.closed}です。
       </p>
       <div className="mt-8 grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
-        <form onSubmit={onSubmit} className="rounded-3xl border border-line bg-surface p-6">
+        <form onSubmit={onSubmit} className="rounded-md border border-line bg-surface p-6">
           <label className="block text-sm font-bold">
             お名前
             <input
@@ -109,7 +108,7 @@ function ContactPage() {
             相談メモをまとめる
           </button>
         </form>
-        <aside className="rounded-3xl border border-line bg-soft p-6 text-ink">
+        <aside className="rounded-md border border-line bg-soft p-6 text-ink">
           <p className="text-sm text-muted">{shop.address}</p>
           <a href={shop.tel} className="mt-3 block text-3xl font-black text-navy">
             {shop.phone}

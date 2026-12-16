@@ -6,7 +6,7 @@ import { shop } from "@/lib/content";
 const links = [
   { to: "/", label: "ホーム" },
   { to: "/services", label: "サービス" },
-  { to: "/gallery", label: "画像" },
+  { to: "/gallery", label: "写真" },
   { to: "/company", label: "店舗案内" },
   { to: "/contact", label: "お問い合わせ" },
 ] as const;
@@ -21,7 +21,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-surface text-ink">
+    <>
       <div className="shop-banner">
         <div className="page-wrap flex flex-col gap-2 py-3 md:flex-row md:items-center md:justify-between md:gap-6 md:py-4">
           <Link to="/" className="shop-banner-brand" onClick={() => setOpen(false)}>
@@ -44,7 +44,7 @@ export function SiteHeader() {
           </a>
         </div>
       </div>
-      <div className="border-b border-line bg-surface/95 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line bg-surface text-ink">
         <div className="page-wrap flex items-center gap-4 py-2">
           <nav className="hidden items-center gap-1 md:flex" aria-label="メイン">
             {links.map((link) => (
@@ -88,8 +88,8 @@ export function SiteHeader() {
             ))}
           </nav>
         ) : null}
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
 

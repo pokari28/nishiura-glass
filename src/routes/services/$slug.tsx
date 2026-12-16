@@ -50,16 +50,16 @@ function ServiceDetail() {
             <span> / {service.title}</span>
           </p>
           <p className="mt-6 text-sm font-bold text-navy">{service.trouble}</p>
-          <h1 className="mt-2 text-4xl font-black text-ink md:text-5xl">{service.title}</h1>
+          <h1 className="mt-2 text-3xl font-bold text-ink">{service.title}</h1>
           <p className="mt-4 max-w-2xl text-lg text-muted">{service.lead}</p>
         </div>
       </div>
       <div className="page-wrap grid gap-10 py-12 lg:grid-cols-[1.4fr_0.8fr]">
         <div>
           <div className={service.more ? "grid gap-3 sm:grid-cols-2" : ""}>
-            <img src={service.image} alt={service.imageAlt} className="h-72 w-full rounded-3xl object-cover sm:h-80" />
+            <img src={service.image} alt={service.imageAlt} className="h-72 w-full rounded-md object-cover sm:h-80" />
             {service.more?.map((photo) => (
-              <img key={photo.src} src={photo.src} alt={photo.alt} className="h-72 w-full rounded-3xl object-cover sm:h-80" />
+              <img key={photo.src} src={photo.src} alt={photo.alt} className="h-72 w-full rounded-md object-cover sm:h-80" />
             ))}
           </div>
           <p className="mt-8 text-lg">{service.summary}</p>
@@ -88,7 +88,7 @@ function ServiceDetail() {
             ))}
           </ol>
         </div>
-        <aside className="h-max rounded-3xl border border-line bg-surface p-6 text-ink lg:sticky lg:top-24">
+        <aside className="h-max rounded-md border border-line bg-surface p-6 text-ink lg:sticky lg:top-24">
           <p className="text-sm text-muted">お見積り無料</p>
           <p className="mt-2 text-2xl font-black">この症状で相談する</p>
           <p className="mt-3 text-sm leading-6 text-muted">

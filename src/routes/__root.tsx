@@ -17,7 +17,7 @@ export const Route = createRootRoute({
         content:
           "秋田県大館市の西村ガラス。ガラス交換、網戸の張替え、サッシ、ペアガラス、玄関ドア、風除室。お見積り無料。0186-42-2183。",
       },
-      { name: "theme-color", content: "#0f766e" },
+      { name: "theme-color", content: "#163a86" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

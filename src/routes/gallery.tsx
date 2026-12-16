@@ -7,10 +7,10 @@ import { gallery, type GalleryItem } from "@/lib/content";
 export const Route = createFileRoute("/gallery")({
   head: () => ({
     meta: [
-      { title: "画像｜西村ガラス" },
+      { title: "写真｜西村ガラス" },
       {
         name: "description",
-        content: "西村ガラスの作業イメージ、サービス案内、チラシの絵をまとめて見られます。",
+        content: "西村ガラスの症状の例と、案内の絵です。お客様の家の施工写真ではありません。",
       },
     ],
   }),
@@ -26,10 +26,9 @@ function GalleryPage() {
 
   return (
     <main id="main" className="page-wrap py-12">
-      <p className="text-sm font-bold tracking-widest text-navy">画像の保管</p>
-      <h1 className="mt-2 text-4xl font-black">写真と案内の絵</h1>
-      <p className="mt-4 max-w-2xl text-muted">
-        トップのスライド用に足した写真と、これまで作った案内の絵をここに置いています。写真の人物や住宅は作業のイメージで、特定のお客様の施工写真ではありません。
+      <h1 className="text-3xl font-bold">写真</h1>
+      <p className="mt-3 max-w-2xl text-sm leading-6 text-muted">
+        上の写真は、こういう症状です、という例です。この店の施工写真ではありません。下のほうに、以前作った案内の絵も残しています。
       </p>
       <div className="mt-6 flex flex-wrap gap-2">
         {(["すべて", ...groups] as const).map((group) => (
